@@ -1,0 +1,173 @@
+.header {
+  position: sticky;
+  top: 0;
+  height: var(--header-height);
+  width: 100%;
+  background: rgba(9, 9, 11, 0.8);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border-color);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.headerInner {
+  width: 100%;
+  max-width: var(--max-width);
+  padding: 0 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.logoArea {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo {
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  letter-spacing: -0.03em;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.logoDot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  background: var(--accent-color);
+  border-radius: var(--radius-full);
+  box-shadow: 0 0 10px var(--accent-color);
+}
+
+.searchForm {
+  flex: 1;
+  max-width: 480px;
+  position: relative;
+}
+
+.searchInput {
+  width: 100%;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-full);
+  padding: 10px 18px 10px 42px;
+  font-size: 0.9rem;
+  color: var(--text-primary);
+  transition: var(--transition-normal);
+}
+
+.searchInput:focus {
+  border-color: var(--accent-color);
+  background: var(--bg-surface-elevated);
+  box-shadow: 0 0 12px var(--accent-glow);
+}
+
+.searchIcon {
+  position: absolute;
+  left: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-muted);
+  pointer-events: none;
+  width: 16px;
+  height: 16px;
+  transition: var(--transition-fast);
+}
+
+.searchInput:focus + .searchIcon {
+  color: var(--accent-color);
+}
+
+.navLinks {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.navLink {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  padding: 8px 16px;
+  border-radius: var(--radius-full);
+  transition: var(--transition-fast);
+}
+
+.navLink:hover {
+  color: var(--text-primary);
+  background: var(--border-color);
+}
+
+.navLinkActive {
+  color: var(--text-primary);
+  background: var(--border-color);
+}
+
+.adminBtn {
+  font-size: 0.9rem;
+  font-weight: 600;
+  background: var(--accent-color);
+  color: white;
+  padding: 8px 18px;
+  border-radius: var(--radius-full);
+  cursor: pointer;
+  transition: var(--transition-normal);
+}
+
+.adminBtn:hover {
+  background: var(--accent-color-hover);
+  box-shadow: 0 0 14px var(--accent-glow);
+  transform: translateY(-1px);
+}
+
+.adminBtn:active {
+  transform: translateY(0);
+}
+
+.logoutBtn {
+  font-size: 0.95rem;
+  background: none;
+  border: 1px solid var(--border-color);
+  color: var(--error-color);
+  padding: 8px 16px;
+  border-radius: var(--radius-full);
+  cursor: pointer;
+  transition: var(--transition-fast);
+}
+
+.logoutBtn:hover {
+  background: rgba(244, 63, 94, 0.1);
+  border-color: var(--error-color);
+}
+
+/* Responsive Header adjustments */
+@media (max-width: 640px) {
+  .header {
+    height: auto;
+    padding: 12px 0;
+  }
+  
+  .headerInner {
+    flex-direction: column;
+    gap: 12px;
+  }
+  
+  .searchForm {
+    width: 100%;
+    max-width: 100%;
+  }
+  
+  .navLinks {
+    width: 100%;
+    justify-content: center;
+  }
+}

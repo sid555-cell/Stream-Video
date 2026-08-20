@@ -1,0 +1,239 @@
+.watchLayout {
+  display: grid;
+  grid-template-columns: 1fr 360px;
+  gap: 32px;
+  margin-top: 12px;
+  animation: fade-in 0.4s ease forwards;
+}
+
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.mainColumn {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.sidebarColumn {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Video Details */
+.title {
+  font-size: 1.85rem;
+  color: white;
+  line-height: 1.25;
+  font-weight: 700;
+}
+
+.metaRow {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 16px;
+}
+
+.categoryBadge {
+  background: var(--bg-surface-elevated);
+  color: var(--accent-color-hover);
+  border: 1px solid var(--border-color);
+  padding: 4px 12px;
+  border-radius: var(--radius-full);
+  font-weight: 600;
+}
+
+.divider {
+  width: 4px;
+  height: 4px;
+  background: var(--text-muted);
+  border-radius: var(--radius-full);
+}
+
+/* Description Panel */
+.descriptionPanel {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.descriptionTitle {
+  font-size: 1rem;
+  font-weight: 600;
+  color: white;
+}
+
+.descriptionText {
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  line-height: 1.6;
+  white-space: pre-wrap;
+}
+
+/* Tags Row */
+.tagsRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.tag {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border-color);
+  color: var(--text-secondary);
+  font-size: 0.75rem;
+  padding: 4px 10px;
+  border-radius: var(--radius-full);
+  transition: var(--transition-fast);
+}
+
+.tag:hover {
+  color: var(--text-primary);
+  border-color: var(--border-color-hover);
+}
+
+/* Related Sidebar Section */
+.sidebarTitle {
+  font-size: 1.2rem;
+  color: white;
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+
+.relatedList {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.relatedCard {
+  display: flex;
+  gap: 12px;
+  background: none;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  transition: var(--transition-fast);
+}
+
+.relatedCard:hover {
+  transform: translateX(4px);
+}
+
+.relatedThumbWrapper {
+  position: relative;
+  width: 140px;
+  min-width: 140px;
+  aspect-ratio: 16/9;
+  background-color: var(--bg-surface);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  border: 1px solid var(--border-color);
+}
+
+.relatedThumb {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.relatedDuration {
+  position: absolute;
+  bottom: 4px;
+  right: 4px;
+  background: rgba(0, 0, 0, 0.8);
+  color: white;
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 1px 4px;
+  border-radius: 2px;
+}
+
+.relatedInfo {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 4px;
+}
+
+.relatedTitle {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  line-height: 1.3;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.relatedMeta {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+/* Watch Page Empty/Error */
+.errorContainer {
+  text-align: center;
+  padding: 80px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.errorTitle {
+  font-size: 1.5rem;
+  color: var(--text-primary);
+}
+
+.errorText {
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  max-width: 450px;
+  margin-bottom: 8px;
+}
+
+.backBtn {
+  background: var(--accent-color);
+  color: white;
+  padding: 10px 24px;
+  border-radius: var(--radius-full);
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: var(--transition-normal);
+}
+
+.backBtn:hover {
+  background: var(--accent-color-hover);
+  box-shadow: 0 0 14px var(--accent-glow);
+}
+
+/* Tablet & Mobile Layout Adjustment */
+@media (max-width: 960px) {
+  .watchLayout {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  
+  .sidebarColumn {
+    margin-top: 16px;
+    border-top: 1px solid var(--border-color);
+    padding-top: 24px;
+  }
+}

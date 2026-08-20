@@ -1,0 +1,316 @@
+.playerContainer {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16/9;
+  background: black;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--border-color);
+  box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.8);
+  user-select: none;
+}
+
+.videoElement {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  cursor: pointer;
+}
+
+/* Controls Wrapper */
+.controlsWrapper {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.6) 50%, rgba(0,0,0,0) 100%);
+  padding: 24px 20px 16px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  opacity: 1;
+  transition: opacity 0.35s ease, transform 0.35s ease;
+  z-index: 10;
+  transform: translateY(0);
+}
+
+.controlsHidden {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(5px);
+}
+
+.playerContainerHiddenCursor {
+  cursor: none;
+}
+
+/* Timeline Track */
+.timelineContainer {
+  height: 6px;
+  width: 100%;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: var(--radius-full);
+  position: relative;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  transition: height 0.15s ease;
+}
+
+.timelineContainer:hover {
+  height: 10px;
+}
+
+.timeline {
+  height: 100%;
+  background: rgba(255, 255, 255, 0.15);
+  width: 100%;
+  border-radius: var(--radius-full);
+  position: relative;
+  overflow: hidden;
+}
+
+.progressFill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  background: var(--accent-color);
+  width: 0%;
+  border-radius: var(--radius-full);
+}
+
+.bufferFill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  background: rgba(255, 255, 255, 0.25);
+  width: 0%;
+  border-radius: var(--radius-full);
+}
+
+/* Scrub Handle */
+.timelineHandle {
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%) scale(0);
+  width: 14px;
+  height: 14px;
+  background: white;
+  border-radius: var(--radius-full);
+  box-shadow: 0 0 10px var(--accent-glow);
+  transition: transform 0.15s ease;
+  pointer-events: none;
+}
+
+.timelineContainer:hover .timelineHandle {
+  transform: translate(-50%, -50%) scale(1);
+}
+
+/* Control Buttons Row */
+.buttonRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.leftControls, .rightControls {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.controlBtn {
+  background: none;
+  border: none;
+  color: rgba(255, 255, 255, 0.8);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+  transition: color var(--transition-fast), transform var(--transition-fast);
+}
+
+.controlBtn:hover {
+  color: white;
+  transform: scale(1.1);
+}
+
+.controlBtn:active {
+  transform: scale(0.95);
+}
+
+.controlBtn svg {
+  width: 22px;
+  height: 22px;
+}
+
+/* Time Indicator */
+.timeDisplay {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  font-weight: 500;
+  font-family: var(--font-body);
+}
+
+/* Volume Slider Controls */
+.volumeContainer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.volumeSlider {
+  width: 0px;
+  opacity: 0;
+  height: 4px;
+  -webkit-appearance: none;
+  background: rgba(255, 255, 255, 0.2);
+  outline: none;
+  border-radius: var(--radius-full);
+  transition: width 0.25s ease, opacity 0.2s ease;
+  cursor: pointer;
+}
+
+.volumeSlider::-webkit-slider-runnable-track {
+  height: 4px;
+}
+
+.volumeSlider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 12px;
+  height: 12px;
+  border-radius: var(--radius-full);
+  background: white;
+  margin-top: -4px;
+}
+
+.volumeContainer:hover .volumeSlider,
+.volumeSlider:focus {
+  width: 70px;
+  opacity: 1;
+}
+
+/* Speed Selection Menu */
+.speedContainer {
+  position: relative;
+}
+
+.speedBtn {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.8);
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 4px 10px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: var(--transition-fast);
+}
+
+.speedBtn:hover {
+  color: white;
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.speedMenu {
+  position: absolute;
+  bottom: 36px;
+  right: 0;
+  background: rgba(20, 20, 22, 0.95);
+  border: 1px solid var(--border-color);
+  backdrop-filter: blur(12px);
+  border-radius: var(--radius-md);
+  padding: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+  min-width: 80px;
+}
+
+.speedOption {
+  font-size: 0.8rem;
+  font-weight: 500;
+  text-align: left;
+  padding: 6px 12px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  color: var(--text-secondary);
+  transition: var(--transition-fast);
+}
+
+.speedOption:hover {
+  color: white;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.speedOptionActive {
+  color: white;
+  background: var(--accent-color) !important;
+}
+
+/* Big Play Overlay (Centered) */
+.bigPlayOverlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.25);
+  cursor: pointer;
+  z-index: 5;
+  transition: background 0.3s ease;
+}
+
+.bigPlayCircle {
+  width: 72px;
+  height: 72px;
+  background: rgba(139, 92, 246, 0.9);
+  color: white;
+  border-radius: var(--radius-full);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 30px var(--accent-glow);
+  transform: scale(1);
+  transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.bigPlayOverlay:hover .bigPlayCircle {
+  transform: scale(1.1);
+  background: var(--accent-color);
+}
+
+.bigPlayCircle svg {
+  width: 32px;
+  height: 32px;
+  margin-left: 4px; /* offset slightly to center visual play triangle */
+}
+
+/* Responsive Custom Player controls */
+@media (max-width: 640px) {
+  .controlsWrapper {
+    padding: 12px;
+    gap: 8px;
+  }
+  
+  .leftControls, .rightControls {
+    gap: 12px;
+  }
+  
+  .controlBtn svg {
+    width: 18px;
+    height: 18px;
+  }
+  
+  .timeDisplay {
+    font-size: 0.75rem;
+  }
+  
+  .volumeSlider {
+    display: none; /* Hide volume slider on mobile, rely on hardware controls */
+  }
+}

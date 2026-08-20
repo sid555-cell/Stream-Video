@@ -1,0 +1,29 @@
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model Admin {
+  id           String   @id @default(uuid())
+  username     String   @unique
+  passwordHash String
+  createdAt    DateTime @default(now())
+}
+
+model Video {
+  id           String   @id @default(uuid())
+  title        String
+  description  String
+  videoUrl     String   // Local path, e.g. /uploads/videos/abc.mp4
+  thumbnailUrl String   // Local path, e.g. /uploads/thumbnails/abc.jpg
+  category     String?  // Optional category
+  tags         String   // Comma-separated tags, e.g. "vlog,tech"
+  duration     Float    // Duration in seconds
+  published    Boolean  @default(false)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
